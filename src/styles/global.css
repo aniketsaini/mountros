@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Mountros design system: colours, type, spacing and shared helpers.
+   Component-specific styles live next to each component.
+   ========================================================================== */
+
+:root {
+  /* Brand colours (burgundy is sampled from the logo) */
+  --burgundy: #640f16;
+  --burgundy-deep: #4a0a10;
+  --burgundy-dark: #2e0609;
+  --ivory: #fbf6ef;
+  --cream: #f3e9da;
+  --ink: #1d1414;
+  --muted: #6f6360;
+  --line: #eadfd3;
+  --gold: #c9a45c;
+  --white: #ffffff;
+
+  /* Soft pastel tints used behind products */
+  --blush: #f9e3e6;
+  --peach: #fbe7d6;
+  --lilac: #ece5f8;
+  --gradient-soft: linear-gradient(120deg, var(--lilac) 0%, var(--blush) 45%, var(--peach) 100%);
+
+  /* Typography */
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(2.25rem, 4.5vw, 3.75rem);
+  --radius: 20px;
+  --radius-lg: 32px;
+  --header-height: 76px;
+
+  --shadow-soft: 0 20px 50px -25px rgba(74, 10, 16, 0.28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+/* ---------- Helpers ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-head--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.section-head .eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--dark {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.btn--dark:hover {
+  background: var(--burgundy);
+}
+
+.btn--burgundy {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.btn--burgundy:hover {
+  background: var(--burgundy-deep);
+}
+
+.btn--light {
+  background: var(--ivory);
+  color: var(--burgundy-deep);
+}
+
+.btn--outline {
+  border-color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Round icon button (arrows, cart, close) */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.icon-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Product tints ---------- */
+
+.tint-blush {
+  background: linear-gradient(160deg, #fdf1f2, var(--blush));
+}
+.tint-peach {
+  background: linear-gradient(160deg, #fef4ea, var(--peach));
+}
+.tint-lilac {
+  background: linear-gradient(160deg, #f6f2fc, var(--lilac));
+}
+.tint-cream {
+  background: linear-gradient(160deg, #fdfaf4, var(--cream));
+}
+
+/* ---------- Simple page header used on inner pages ---------- */
+
+.page-hero {
+  padding-block: calc(var(--header-height) + clamp(2.5rem, 6vw, 5rem)) clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--gradient-soft);
+  text-align: center;
+}
+
+.page-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ranunculus in the corners of the page header (wide screens only) */
+@media (min-width: 1100px) {
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before,
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    background: center bottom / contain no-repeat;
+    filter: drop-shadow(0 14px 18px rgba(74, 10, 16, 0.16));
+    pointer-events: none;
+  }
+
+  .page-hero::before {
+    left: 0;
+    width: clamp(220px, 21vw, 330px);
+    aspect-ratio: 1;
+    background-image: url('../assets/web/bloom-corner.webp');
+    background-position: left bottom;
+  }
+
+  .page-hero::after {
+    right: clamp(-2rem, 1vw, 3rem);
+    bottom: -3.5rem;
+    width: clamp(210px, 20vw, 310px);
+    aspect-ratio: 1;
+    background-image: url('../assets/web/stem-single.webp');
+    transform: scaleX(-1) rotate(-8deg);
+  }
+}
+
+.page-hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin-block: 0.75rem 1rem;
+}
+
+.page-hero .lead {
+  margin-inline: auto;
+}
+
+/* ---------- Scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,97 @@
+.shop {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.shop__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.shop__filters {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.shop__filters button {
+  flex: none;
+  min-height: 44px;
+  padding: 0.5rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 0.9rem;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.shop__filters button:hover {
+  border-color: var(--ink);
+}
+
+.shop__filters button.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+
+.shop__sort {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.shop__sort select {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font: inherit;
+  color: var(--ink);
+}
+
+.shop__count {
+  margin-block: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.shop__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .shop__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .shop__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 0.9rem;
+  }
+  .shop__grid .product-card__body {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .shop__grid .product-card__price {
+    text-align: left;
+  }
+  .shop__grid .product-card__price s {
+    display: inline;
+    margin-right: 0.4rem;
+  }
+}
