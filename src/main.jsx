@@ -13,7 +13,8 @@ import { CartProvider } from './context/CartContext';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* basename keeps links working when the site lives in a sub-folder (GitHub Pages) */}
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <CartProvider>
         <App />
       </CartProvider>

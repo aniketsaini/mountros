@@ -39,6 +39,13 @@ Each component has its own `.css` file beside it.
 - About page text is draft copy.
 - The host must serve `index.html` for every route (`public/_redirects` covers Netlify-style hosts).
 
+## Deploying (GitHub Pages)
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it.
+One-time setup: repository **Settings -> Pages -> Source: GitHub Actions**.
+The workflow sets the sub-folder (`/mountros/`) automatically, and copies `index.html` to `404.html`
+so page links work when opened directly.
+
 ## Connecting the Node.js backend later
 
 1. Add `VITE_API_URL` to a `.env` file.
