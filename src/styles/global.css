@@ -38,6 +38,15 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Dingos: used for the MOUNT RÓS wordmark in the header */
+@font-face {
+  font-family: 'Dingos';
+  src: url('../assets/dingos-font-family/dingos-regular_fontlot220f.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {

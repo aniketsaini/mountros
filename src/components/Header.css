@@ -32,8 +32,19 @@
   justify-self: start;
 }
 
-.header__logo .logo {
-  width: 140px;
+/* Brand name set in type. It takes the header's text colour, so it is ivory
+   on dark backdrops and burgundy on light ones.
+   The Dingos font is loaded in styles/global.css. */
+.header__wordmark {
+  display: block;
+  font-family: 'Dingos', var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  line-height: 1;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Dingos sits high in its line box; nudge it onto the nav's centre line */
+  padding-top: 0.2em;
 }
 
 /* Pill-shaped navigation: clear glass that takes on whatever is behind it */

@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { NAV_LINKS } from '../config/site';
 import { useCart } from '../context/CartContext';
-import Logo from './Logo';
 import { BagIcon, CloseIcon, MenuIcon } from './Icons';
 import './Header.css';
 
@@ -56,7 +55,7 @@ export default function Header() {
     <header className={`header ${onDark ? 'header--on-dark' : ''} ${scrolled ? 'header--scrolled' : ''}`}>
       <div className="container header__inner">
         <Link to="/" className="header__logo" aria-label="Mountros home">
-          <Logo variant={onDark ? 'light' : 'dark'} />
+          <span className="header__wordmark">Mount Rós</span>
         </Link>
 
         <nav className={`header__nav ${menuOpen ? 'is-open' : ''}`} id="main-nav" aria-label="Main">
