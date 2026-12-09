@@ -2,19 +2,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { NAV_LINKS } from '../config/site';
 import { useCart } from '../context/CartContext';
-import { BagIcon, CloseIcon, MenuIcon } from './Icons';
+import { BagIcon } from './Icons';
 import './Header.css';
 
 export default function Header() {
   const { pathname } = useLocation();
   const { count, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   // The header sits on a dark backdrop (so it needs the light logo and ivory
   // text) while it floats over the home hero, and whenever the page is
   // scrolled and it turns burgundy.
-  const onDark = !menuOpen && (scrolled || pathname === '/');
+  const onDark = scrolled || pathname === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -48,8 +47,6 @@ export default function Header() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Close the mobile menu after navigating.
-  useEffect(() => setMenuOpen(false), [pathname]);
 
   return (
     <header className={`header ${onDark ? 'header--on-dark' : ''} ${scrolled ? 'header--scrolled' : ''}`}>
@@ -58,7 +55,7 @@ export default function Header() {
           <span className="header__wordmark">Mount Rós</span>
         </Link>
 
-        <nav className={`header__nav ${menuOpen ? 'is-open' : ''}`} id="main-nav" aria-label="Main">
+        <nav className="header__nav" aria-label="Main">
           <ul ref={listRef}>
             <li
               className={`header__nav-pill ${pillReady ? 'is-ready' : ''}`}
@@ -83,15 +80,6 @@ export default function Header() {
           <button className="header__cart" onClick={openCart} aria-label={`Open cart, ${count} items`}>
             <BagIcon />
             {count > 0 && <span className="header__cart-count">{count}</span>}
-          </button>
-          <button
-            className="header__menu-btn"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-controls="main-nav"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </div>

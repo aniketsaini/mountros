@@ -96,6 +96,10 @@
   .footer__links {
     max-width: none;
   }
+  /* Leave room for the floating nav bar at the bottom of the screen */
+  .footer__bottom {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (max-width: 520px) {
